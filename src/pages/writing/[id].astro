@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingTime } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, updated, tags } = post.data;
+---
+
+<Base title={title} description={description} type="article">
+  <article>
+    <p class="meta back"><a href="/writing/">← Writing</a></p>
+    <h1>{title}</h1>
+    <p class="meta info">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      {updated && <span> · updated {formatDate(updated)}</span>}
+      <span> · {readingTime(post.body)}</span>
+    </p>
+    {
+      tags.length > 0 && (
+        <ul class="tags" aria-label="Tags">
+          {tags.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back {
+    margin: 2.5rem 0 1rem;
+  }
+
+  .back a {
+    color: var(--muted);
+  }
+
+  .info {
+    margin: 0.75rem 0 1rem;
+  }
+</style>

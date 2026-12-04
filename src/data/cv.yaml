@@ -1,0 +1,59 @@
+# Single source for the /cv page and the generated cv.pdf.
+# Empty lists are hidden on the page, so fill a section and it appears.
+
+name: Şener Alkan
+headline: Senior Backend Engineer · Kaggle Master
+# location: Istanbul, Türkiye
+# email: you@example.com
+links:
+  - label: GitHub
+    url: https://github.com/seneralkan
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/seneralkan/
+
+summary: >-
+  Senior backend engineer who designs and builds scalable, high-throughput
+  distributed systems. I work mostly on event-driven architectures, geospatial
+  services and data-intensive applications, and I care about reliability,
+  performance and observability in production. My background as a Kaggle Master
+  shapes how I approach problems: measure first, then decide.
+
+# Most recent first. Template:
+#  - title: Senior Backend Engineer
+#    org: Company
+#    location: Istanbul
+#    start: Jan 2023
+#    end: Present
+#    url: https://company.com
+#    highlights:
+#      - Built X that did Y, measured by Z.
+experience: []
+
+# Template:
+#  - title: B.Sc. Computer Engineering
+#    org: University
+#    start: "2014"
+#    end: "2018"
+education: []
+
+skills:
+  - group: Languages
+    items: [Go, TypeScript, JavaScript, Python, Java]
+  - group: Backend
+    items: [Node.js, Fastify, NestJS, REST, gRPC]
+  - group: Data & streaming
+    items: [MongoDB, PostgreSQL, PostGIS, Apache Kafka, Spark, Elasticsearch]
+  - group: Cloud & infra
+    items: [AWS, Docker, Kubernetes, Argo Rollouts]
+  - group: Practice
+    items: [Distributed systems, Event-driven architecture, GIS, Observability, Machine learning]
+
+awards:
+  - title: Kaggle Master
+
+languages: []
+# languages:
+#   - name: Turkish
+#     level: Native
+#   - name: English
+#     level: Professional

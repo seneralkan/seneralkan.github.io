@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Open-source tools and side projects by Şener Alkan.">
+  <h1 class="page-title">Projects</h1>
+  <p class="lede">Open-source tools I built for problems I kept running into, plus a few older data projects.</p>
+  <div class="section">
+    <ProjectList projects={projects} />
+  </div>
+</Base>

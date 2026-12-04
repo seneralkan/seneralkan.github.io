@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+---
+
+<Base title="Writing" description="Notes on distributed systems, data and backend engineering by Şener Alkan.">
+  <h1 class="page-title">Writing</h1>
+  <p class="lede">
+    Notes on distributed systems, streaming, geospatial services and running software in production.
+    Also available as <a href="/rss.xml">RSS</a>.
+  </p>
+  <div class="section">
+    <PostList posts={posts} />
+  </div>
+</Base>

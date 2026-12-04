@@ -1,0 +1,289 @@
+---
+import Base from '../layouts/Base.astro';
+import { cv } from '../lib/cv';
+import { getProjects } from '../lib/content';
+
+const projects = (await getProjects()).filter((p) => p.data.featured);
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<Base title="CV" description={`${cv.name}: ${cv.headline}. Experience, skills and projects.`}>
+  <article class="cv">
+    <header class="cv-head">
+      <div>
+        <h1>{cv.name}</h1>
+        <p class="headline">{cv.headline}</p>
+        <p class="contact meta">
+          {cv.location && <span>{cv.location}</span>}
+          {cv.email && <a href={`mailto:${cv.email}`}>{cv.email}</a>}
+          {cv.links.map((l) => <a href={l.url}>{host(l.url)}</a>)}
+        </p>
+      </div>
+      <a class="pdf" href="/cv.pdf" download="Sener-Alkan-CV.pdf">Download PDF</a>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>{cv.summary}</p>
+    </section>
+
+    {
+      cv.experience.length > 0 && (
+        <section>
+          <h2>Experience</h2>
+          {cv.experience.map((e) => (
+            <div class="entry">
+              <div class="entry-head">
+                <h3>
+                  {e.title}, {e.url ? <a href={e.url}>{e.org}</a> : e.org}
+                </h3>
+                <span class="meta">
+                  {e.start} – {e.end ?? 'Present'}
+                </span>
+              </div>
+              {e.location && <p class="meta">{e.location}</p>}
+              {e.highlights && (
+                <ul>
+                  {e.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      projects.length > 0 && (
+        <section>
+          <h2>Open source</h2>
+          {projects.map((p) => (
+            <div class="entry">
+              <div class="entry-head">
+                <h3>
+                  <a href={p.data.repo ?? `/projects/${p.id}/`}>{p.data.title}</a>
+                </h3>
+                <span class="meta">{p.data.year}</span>
+              </div>
+              <p>{p.data.summary}</p>
+              <p class="meta">{p.data.stack.join(' · ')}</p>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        {
+          cv.skills.map((s) => (
+            <>
+              <dt>{s.group}</dt>
+              <dd>{s.items.join(', ')}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+
+    {
+      cv.education.length > 0 && (
+        <section>
+          <h2>Education</h2>
+          {cv.education.map((e) => (
+            <div class="entry">
+              <div class="entry-head">
+                <h3>
+                  {e.title}, {e.org}
+                </h3>
+                <span class="meta">
+                  {e.start}
+                  {e.end && ` – ${e.end}`}
+                </span>
+              </div>
+              {e.highlights && (
+                <ul>
+                  {e.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      cv.awards.length > 0 && (
+        <section>
+          <h2>Awards</h2>
+          <ul class="plain">
+            {cv.awards.map((a) => (
+              <li>
+                {a.url ? <a href={a.url}>{a.title}</a> : a.title}
+                {a.detail && <span class="muted">, {a.detail}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      cv.languages.length > 0 && (
+        <section>
+          <h2>Languages</h2>
+          <p>{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</p>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .cv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .headline {
+    margin-top: 0.35rem;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .pdf {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+  }
+
+  .pdf:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .cv section {
+    margin-top: 2.25rem;
+  }
+
+  .cv h2 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .entry + .entry {
+    margin-top: 1.25rem;
+  }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .entry-head .meta {
+    flex-shrink: 0;
+  }
+
+  .entry h3 a {
+    color: var(--text);
+  }
+
+  .entry p {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .entry ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.9375rem;
+  }
+
+  .entry li + li {
+    margin-top: 0.25rem;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .skills dt {
+    color: var(--muted);
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .cv-head,
+    .entry-head {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .skills {
+      grid-template-columns: 1fr;
+      gap: 0 0;
+    }
+
+    .skills dd {
+      margin-bottom: 0.6rem;
+    }
+  }
+
+  @media print {
+    .pdf {
+      display: none;
+    }
+
+    .cv-head {
+      margin-top: 0;
+    }
+
+    .entry {
+      break-inside: avoid;
+    }
+
+    .cv h2 {
+      break-after: avoid;
+    }
+  }
+</style>

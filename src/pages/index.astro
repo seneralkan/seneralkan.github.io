@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getPosts, getProjects } from '../lib/content';
+
+const posts = (await getPosts()).slice(0, 5);
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+---
+
+<Base>
+  <section class="intro">
+    <h1>Şener Alkan</h1>
+    <p class="role meta">Senior Backend Engineer · Kaggle Master</p>
+    <p class="lede">
+      I design and build scalable, high-throughput distributed systems: event-driven architectures,
+      geospatial services and data-intensive applications. I care most about how they behave in
+      production, so reliability, performance and observability come first.
+    </p>
+    <p class="cta">
+      <a href="/cv/">Read my CV</a>
+      <a href="https://github.com/seneralkan">GitHub</a>
+      <a href="https://www.linkedin.com/in/seneralkan/">LinkedIn</a>
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Selected projects</h2>
+      <a href="/projects/">All projects</a>
+    </div>
+    <ProjectList projects={projects} />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Writing</h2>
+      <a href="/writing/">All posts</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+</Base>
+
+<style>
+  .intro {
+    margin-top: 3.5rem;
+  }
+
+  .role {
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    font-weight: 500;
+  }
+</style>
