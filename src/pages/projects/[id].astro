@@ -10,22 +10,44 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, stack, year, repo, url } = project.data;
+const { title, summary, stack, year, repo, url, image, imageAlt, imageWidth, imageHeight } =
+  project.data;
+// Narrow images (a menu bar panel, say) sit centred on a raised surface instead of stretching.
+const narrow = imageWidth !== undefined && imageWidth < 560;
 ---
 
 <Base title={title} description={summary} type="article">
   <article>
-    <p class="meta back"><a href="/projects/">← Projects</a></p>
-    <h1>{title}</h1>
-    <p class="lede summary">{summary}</p>
-    <div class="facts">
-      <span class="meta">{year}</span>
-      {repo && <a href={repo}>Source</a>}
-      {url && <a href={url}>Website</a>}
+    <p class="back"><a class="quiet" href="/projects/">← Projects</a></p>
+    <div class="title-row">
+      <h1>{title}</h1>
+      <span class="stamp">{year}</span>
     </div>
-    <ul class="tags" aria-label="Stack">
-      {stack.map((s) => <li>{s}</li>)}
-    </ul>
+    <p class="lede summary">{summary}</p>
+    <p class="stack">{stack.join(' · ')}</p>
+    {
+      (repo || url) && (
+        <p class="links">
+          {repo && <a class="body-link" href={repo}>Source on GitHub</a>}
+          {url && <a class="body-link" href={url}>Website</a>}
+        </p>
+      )
+    }
+    {
+      image && (
+        <figure class:list={['shot', { narrow }]}>
+          <img
+            src={image}
+            alt={imageAlt ?? ''}
+            width={imageWidth}
+            height={imageHeight}
+            style={narrow ? `max-width: ${imageWidth}px` : undefined}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      )
+    }
     <div class="prose">
       <Content />
     </div>
@@ -33,23 +55,54 @@ const { title, summary, stack, year, repo, url } = project.data;
 </Base>
 
 <style>
-  .back {
-    margin: 2.5rem 0 1rem;
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
   }
 
-  .back a {
-    color: var(--muted);
+  .title-row .stamp {
+    flex-shrink: 0;
   }
 
   .summary {
     margin-top: 0.75rem;
   }
 
-  .facts {
+  .stack {
+    margin-top: 1rem;
+  }
+
+  .links {
     display: flex;
-    gap: 1.25rem;
-    align-items: baseline;
-    margin: 1.25rem 0 0.75rem;
-    font-weight: 500;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .shot {
+    margin: 2.5rem 0 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--raised);
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .shot.narrow {
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+  }
+
+  .shot.narrow img {
+    border-radius: 12px;
   }
 </style>

@@ -4,6 +4,10 @@ summary: macOS menu bar app that keeps the Mac awake, even with the lid closed, 
 stack: [Swift, SwiftUI, macOS, pmset]
 year: 2026
 repo: https://github.com/seneralkan/agent-awake
+image: https://raw.githubusercontent.com/seneralkan/agent-awake/HEAD/docs/screenshot.png
+imageAlt: AgentAwake menu bar panel showing sleep blocked while Claude and Cursor agents are working, with settings for the battery floor, notifications, launch at login and language
+imageWidth: 340
+imageHeight: 451
 featured: true
 order: 3
 ---

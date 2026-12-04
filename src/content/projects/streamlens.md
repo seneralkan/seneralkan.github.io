@@ -4,6 +4,10 @@ summary: Open-source Kafka UI that runs inside VS Code. Manage clusters, topics,
 stack: [TypeScript, React, VS Code API, KafkaJS, Schema Registry]
 year: 2026
 repo: https://github.com/seneralkan/streamlens
+image: https://raw.githubusercontent.com/seneralkan/streamlens/HEAD/resources/demo/consume.gif
+imageAlt: StreamLens in VS Code, consuming the orders topic live, with the cluster tree on the left, deserializer settings and a table of partitions, offsets, timestamps and keys
+imageWidth: 1200
+imageHeight: 713
 featured: true
 order: 1
 ---

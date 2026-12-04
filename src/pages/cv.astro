@@ -1,47 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cv } from '../lib/cv';
-import { getProjects } from '../lib/content';
+import { cv as data } from '../lib/cv';
+import { getProjects, formatRange } from '../lib/content';
+
+// volunteer and interests are optional so the page builds before and after they land in the type.
+const cv = data as typeof data & {
+  volunteer?: { title: string; org: string; detail?: string }[];
+  interests?: string[];
+};
 
 const projects = (await getProjects()).filter((p) => p.data.featured);
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const additional = [
+  cv.awards?.length && { label: 'Awards', awards: cv.awards },
+  cv.languages?.length && {
+    label: 'Languages',
+    text: cv.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', '),
+  },
+  cv.volunteer?.length && {
+    label: 'Volunteering',
+    text: cv.volunteer
+      .map((v) => `${v.title}, ${v.org}${v.detail ? `. ${v.detail}` : ''}`)
+      .join('; '),
+  },
+  cv.interests?.length && { label: 'Interests', text: cv.interests.join(', ') },
+].filter(Boolean) as { label: string; text?: string; awards?: typeof cv.awards }[];
 ---
 
 <Base title="CV" description={`${cv.name}: ${cv.headline}. Experience, skills and projects.`}>
   <article class="cv">
     <header class="cv-head">
-      <div>
+      <div class="who">
         <h1>{cv.name}</h1>
         <p class="headline">{cv.headline}</p>
-        <p class="contact meta">
+        <p class="contact">
           {cv.location && <span>{cv.location}</span>}
-          {cv.email && <a href={`mailto:${cv.email}`}>{cv.email}</a>}
-          {cv.links.map((l) => <a href={l.url}>{host(l.url)}</a>)}
+          {cv.email && <a class="body-link" href={`mailto:${cv.email}`}>{cv.email}</a>}
+          {cv.links.map((l) => <a class="body-link" href={l.url}>{host(l.url)}</a>)}
         </p>
       </div>
-      <a class="pdf" href="/cv.pdf" download="Sener-Alkan-CV.pdf">Download PDF</a>
+      <a class="btn btn-secondary btn-sm pdf" href="/cv.pdf" download="Sener-Alkan-CV.pdf">
+        Download PDF
+      </a>
     </header>
 
-    <section>
-      <h2>Summary</h2>
-      <p>{cv.summary}</p>
-    </section>
+    {
+      cv.summary && (
+        <section>
+          <h2>Summary</h2>
+          <p class="summary">{cv.summary}</p>
+        </section>
+      )
+    }
 
     {
-      cv.experience.length > 0 && (
+      !!cv.experience?.length && (
         <section>
           <h2>Experience</h2>
           {cv.experience.map((e) => (
             <div class="entry">
               <div class="entry-head">
-                <h3>
-                  {e.title}, {e.url ? <a href={e.url}>{e.org}</a> : e.org}
-                </h3>
-                <span class="meta">
-                  {e.start} – {e.end ?? 'Present'}
-                </span>
+                <h3>{e.title}</h3>
+                <span class="stamp">{formatRange(e.start, e.end)}</span>
               </div>
-              {e.location && <p class="meta">{e.location}</p>}
+              <p class="org">
+                {e.url ? <a class="body-link" href={e.url}>{e.org}</a> : e.org}
+                {e.location && <span class="muted"> · {e.location}</span>}
+              </p>
               {e.highlights && (
                 <ul>
                   {e.highlights.map((h) => (
@@ -57,53 +83,56 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
 
     {
       projects.length > 0 && (
-        <section>
+        <section class="keep">
           <h2>Open source</h2>
           {projects.map((p) => (
             <div class="entry">
               <div class="entry-head">
                 <h3>
-                  <a href={p.data.repo ?? `/projects/${p.id}/`}>{p.data.title}</a>
+                  <a class="body-link" href={p.data.repo ?? `/projects/${p.id}/`}>
+                    {p.data.title}
+                  </a>
                 </h3>
-                <span class="meta">{p.data.year}</span>
+                <span class="stamp">{p.data.year}</span>
               </div>
-              <p>{p.data.summary}</p>
-              <p class="meta">{p.data.stack.join(' · ')}</p>
+              <p class="detail">{p.data.summary}</p>
+              <p class="stack">{p.data.stack.join(' · ')}</p>
             </div>
           ))}
         </section>
       )
     }
 
-    <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        {
-          cv.skills.map((s) => (
-            <>
-              <dt>{s.group}</dt>
-              <dd>{s.items.join(', ')}</dd>
-            </>
-          ))
-        }
-      </dl>
-    </section>
+    {
+      !!cv.skills?.length && (
+        <section>
+          <h2>Skills</h2>
+          <dl class="grid">
+            {cv.skills.map((s) => (
+              <div class="pair">
+                <dt>{s.group}</dt>
+                <dd>{s.items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
 
     {
-      cv.education.length > 0 && (
-        <section>
+      !!cv.education?.length && (
+        <section class="keep">
           <h2>Education</h2>
           {cv.education.map((e) => (
             <div class="entry">
               <div class="entry-head">
-                <h3>
-                  {e.title}, {e.org}
-                </h3>
-                <span class="meta">
-                  {e.start}
-                  {e.end && ` – ${e.end}`}
-                </span>
+                <h3>{e.title}</h3>
+                <span class="stamp">{e.end ? formatRange(e.start, e.end) : e.start}</span>
               </div>
+              <p class="org">
+                {e.url ? <a class="body-link" href={e.url}>{e.org}</a> : e.org}
+                {e.location && <span class="muted"> · {e.location}</span>}
+              </p>
               {e.highlights && (
                 <ul>
                   {e.highlights.map((h) => (
@@ -118,26 +147,26 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
     }
 
     {
-      cv.awards.length > 0 && (
-        <section>
-          <h2>Awards</h2>
-          <ul class="plain">
-            {cv.awards.map((a) => (
-              <li>
-                {a.url ? <a href={a.url}>{a.title}</a> : a.title}
-                {a.detail && <span class="muted">, {a.detail}</span>}
-              </li>
+      additional.length > 0 && (
+        <section class="keep">
+          <h2>Additional</h2>
+          <dl class="grid">
+            {additional.map((row) => (
+              <div class="pair">
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.text}
+                  {row.awards?.map((a, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      {a.url ? <a class="body-link" href={a.url}>{a.title}</a> : a.title}
+                      {a.detail && <span class="muted"> ({a.detail})</span>}
+                    </>
+                  ))}
+                </dd>
+              </div>
             ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      cv.languages.length > 0 && (
-        <section>
-          <h2>Languages</h2>
-          <p>{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</p>
+          </dl>
         </section>
       )
     }
@@ -150,54 +179,49 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
     justify-content: space-between;
     align-items: flex-start;
     gap: 1.5rem;
-    margin-top: 3rem;
+    margin-top: 4rem;
   }
 
   .headline {
-    margin-top: 0.35rem;
+    margin-top: 0.5rem;
     font-size: 1.125rem;
-    color: var(--muted);
+    color: var(--text-2);
   }
 
   .contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
+    gap: 0.25rem 1.25rem;
     margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--text-2);
   }
 
   .pdf {
     flex-shrink: 0;
-    font-size: 0.875rem;
-    font-weight: 500;
-    padding: 0.45rem 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    color: var(--text);
-  }
-
-  .pdf:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    text-decoration: none;
+    margin-top: 0.25rem;
   }
 
   .cv section {
-    margin-top: 2.25rem;
+    margin-top: 2.5rem;
   }
 
   .cv h2 {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-2);
     padding-bottom: 0.5rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
     border-bottom: 1px solid var(--line);
   }
 
+  .summary {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
   .entry + .entry {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
   }
 
   .entry-head {
@@ -207,65 +231,86 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
     gap: 1rem;
   }
 
-  .entry-head .meta {
+  .entry-head .stamp {
     flex-shrink: 0;
   }
 
-  .entry h3 a {
-    color: var(--text);
+  .org,
+  .detail {
+    margin-top: 0;
+    font-size: 0.9375rem;
+    color: var(--text-2);
   }
 
-  .entry p {
+  .stack {
     margin-top: 0.25rem;
-    font-size: 0.9375rem;
   }
 
   .entry ul {
     margin: 0.5rem 0 0;
-    padding-left: 1.1rem;
+    padding-left: 1.25rem;
     font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .entry li + li {
     margin-top: 0.25rem;
   }
 
-  .skills {
-    display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    gap: 0.4rem 1rem;
+  .entry li::marker {
+    color: var(--muted);
+  }
+
+  .grid {
     margin: 0;
     font-size: 0.9375rem;
   }
 
-  .skills dt {
-    color: var(--muted);
+  .pair {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
   }
 
-  .skills dd {
+  .pair + .pair {
+    margin-top: 0.5rem;
+  }
+
+  .grid dt {
+    color: var(--text-2);
+  }
+
+  .grid dd {
     margin: 0;
   }
 
-  .plain {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+  @media (max-width: 640px) {
+    .cv-head {
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
 
-  @media (max-width: 560px) {
-    .cv-head,
+    .pdf {
+      margin-top: 0;
+    }
+
     .entry-head {
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0;
     }
 
-    .skills {
+    .entry-head .stamp {
+      text-align: left;
+    }
+
+    .pair {
       grid-template-columns: 1fr;
-      gap: 0 0;
+      gap: 0;
     }
 
-    .skills dd {
-      margin-bottom: 0.6rem;
+    .pair + .pair {
+      margin-top: 0.75rem;
     }
   }
 
@@ -278,12 +323,31 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
       margin-top: 0;
     }
 
-    .entry {
-      break-inside: avoid;
+    .cv section {
+      margin-top: 1.5rem;
     }
 
     .cv h2 {
+      margin-bottom: 0.75rem;
       break-after: avoid;
+    }
+
+    .entry + .entry {
+      margin-top: 1rem;
+    }
+
+    .entry,
+    .pair,
+    .keep {
+      break-inside: avoid;
+    }
+
+    .entry-head {
+      break-after: avoid;
+    }
+
+    .body-link {
+      text-decoration: none;
     }
   }
 </style>

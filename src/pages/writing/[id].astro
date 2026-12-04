@@ -15,22 +15,20 @@ const { title, description, date, updated, tags } = post.data;
 
 <Base title={title} description={description} type="article">
   <article>
-    <p class="meta back"><a href="/writing/">← Writing</a></p>
+    <p class="back"><a class="quiet" href="/writing/">← Writing</a></p>
     <h1>{title}</h1>
-    <p class="meta info">
-      <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      {updated && <span> · updated {formatDate(updated)}</span>}
-      <span> · {readingTime(post.body)}</span>
+    <p class="info">
+      <time class="stamp" datetime={formatDate(date)}>{formatDate(date)}</time>
+      {
+        updated && (
+          <span>
+            · updated <time class="stamp" datetime={formatDate(updated)}>{formatDate(updated)}</time>
+          </span>
+        )
+      }
+      <span>· {readingTime(post.body)}</span>
     </p>
-    {
-      tags.length > 0 && (
-        <ul class="tags" aria-label="Tags">
-          {tags.map((t) => (
-            <li>{t}</li>
-          ))}
-        </ul>
-      )
-    }
+    {tags.length > 0 && <p class="stack">{tags.join(' · ')}</p>}
     <div class="prose">
       <Content />
     </div>
@@ -38,15 +36,17 @@ const { title, description, date, updated, tags } = post.data;
 </Base>
 
 <style>
-  .back {
-    margin: 2.5rem 0 1rem;
-  }
-
-  .back a {
+  .info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
     color: var(--muted);
   }
 
-  .info {
-    margin: 0.75rem 0 1rem;
+  .stack {
+    margin-top: 0.25rem;
   }
 </style>

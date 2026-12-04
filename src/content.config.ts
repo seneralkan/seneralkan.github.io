@@ -23,6 +23,12 @@ const projects = defineCollection({
     year: z.number(),
     repo: z.string().url().optional(),
     url: z.string().url().optional(),
+    // Demo image from the repo, shown framed on the project page.
+    image: z.string().url().optional(),
+    imageAlt: z.string().optional(),
+    // Display size in CSS px; sets the aspect ratio and caps the width.
+    imageWidth: z.number().optional(),
+    imageHeight: z.number().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(100),
   }),

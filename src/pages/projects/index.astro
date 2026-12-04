@@ -9,7 +9,14 @@ const projects = await getProjects();
 <Base title="Projects" description="Open-source tools and side projects by Şener Alkan.">
   <h1 class="page-title">Projects</h1>
   <p class="lede">Open-source tools I built for problems I kept running into, plus a few older data projects.</p>
-  <div class="section">
+  <div class="list">
     <ProjectList projects={projects} />
   </div>
 </Base>
+
+<style>
+  .list {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

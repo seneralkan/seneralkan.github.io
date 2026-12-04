@@ -12,7 +12,14 @@ const posts = await getPosts();
     Notes on distributed systems, streaming, geospatial services and running software in production.
     Also available as <a href="/rss.xml">RSS</a>.
   </p>
-  <div class="section">
+  <div class="list">
     <PostList posts={posts} />
   </div>
 </Base>
+
+<style>
+  .list {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

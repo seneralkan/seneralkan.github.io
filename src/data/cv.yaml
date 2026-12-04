@@ -1,9 +1,10 @@
 # Single source for the /cv page and the generated cv.pdf.
 # Empty lists are hidden on the page, so fill a section and it appears.
+# The site is public: never put a phone number or street address here.
 
 name: Şener Alkan
-headline: Senior Backend Engineer · Kaggle Master
-# location: Istanbul, Türkiye
+headline: Senior backend engineer · Kaggle Master
+location: Istanbul, Türkiye
 # email: you@example.com
 links:
   - label: GitHub
@@ -12,48 +13,99 @@ links:
     url: https://www.linkedin.com/in/seneralkan/
 
 summary: >-
-  Senior backend engineer who designs and builds scalable, high-throughput
-  distributed systems. I work mostly on event-driven architectures, geospatial
-  services and data-intensive applications, and I care about reliability,
-  performance and observability in production. My background as a Kaggle Master
-  shapes how I approach problems: measure first, then decide.
+  Senior backend engineer on Getir's Maps team, where I design and run
+  high-throughput geolocation services and event-driven systems with Go,
+  Node.js, Kafka and PostGIS. My background is in geomatics engineering and
+  GIS, so spatial data runs through most of what I build. I care about
+  reliability, performance and observability in production, and as a Kaggle
+  Master I measure first, then decide.
 
-# Most recent first. Template:
+# Most recent first. Dates are quoted "YYYY-MM"; omit `end` for the current
+# role and it renders as Present. Template:
 #  - title: Senior Backend Engineer
 #    org: Company
-#    location: Istanbul
-#    start: Jan 2023
-#    end: Present
+#    location: Istanbul, Türkiye
+#    start: "2023-01"
+#    end: "2024-06"
 #    url: https://company.com
 #    highlights:
 #      - Built X that did Y, measured by Z.
-experience: []
+experience:
+  - title: Sr. Software Developer I
+    org: Getir
+    location: Istanbul, Türkiye
+    start: "2021-10"
+    url: https://getir.com
+    highlights:
+      - Automated about 80% of the Maps team's manual work by building backend and frontend tools.
+      - Led the in-house migration of critical services off third-party providers, cutting costs and external dependencies.
+      - Designed and maintained high-throughput geolocation services (100K+ RPM) with Node.js (Fastify, NestJS), Go, PostgreSQL, PostGIS and MongoDB.
+      - Built event-driven microservices on Kafka, RabbitMQ and ksqlDB for real-time streaming and integrations.
+      - Ran CI/CD on Spinnaker, Argo CD and Bitbucket Pipelines, infrastructure as code with AWS CDK and Terraform, and monitoring with New Relic and Grafana.
+      - Mentored junior engineers through pair and mob programming, and aligned with senior engineers on feature priorities and the technical roadmap.
+  - title: Lead GIS Engineer
+    org: Avesoro Resources
+    location: Monrovia, Liberia
+    start: "2019-05"
+    end: "2021-06"
+    highlights:
+      - Led a team of 20 on geospatial data collection and analysis projects.
+      - Extracted insights from large spatial datasets with GIS and remote sensing tools to support data-driven decisions in complex environments.
+  - title: Software Developer I
+    org: 4Maps
+    location: Istanbul, Türkiye
+    start: "2018-04"
+    end: "2019-05"
+    highlights:
+      - Sped up data processing by automating geospatial data collection with Python scripts and PostgreSQL for web scraping and geocoding.
+      - Built basemaps and spatial datasets for front-end applications and projects using JavaScript, React, HTML and CSS.
 
-# Template:
+# Set `start` to the graduation year and leave out `end`. Template:
 #  - title: B.Sc. Computer Engineering
 #    org: University
-#    start: "2014"
-#    end: "2018"
-education: []
+#    location: City, Country
+#    start: "2018"
+education:
+  - title: Master of Science in Geomatics Engineering
+    org: Istanbul Technical University
+    location: Istanbul, Türkiye
+    start: "2020"
+  - title: Bachelor of Science in Geomatics Engineering
+    org: Istanbul Technical University
+    location: Istanbul, Türkiye
+    start: "2017"
 
 skills:
   - group: Languages
     items: [Go, TypeScript, JavaScript, Python, Java]
   - group: Backend
-    items: [Node.js, Fastify, NestJS, REST, gRPC]
+    items: [Node.js, Fastify, NestJS, Microservices, REST, gRPC]
   - group: Data & streaming
-    items: [MongoDB, PostgreSQL, PostGIS, Apache Kafka, Spark, Elasticsearch]
+    items: [PostgreSQL, MongoDB, DynamoDB, Apache Kafka, ksqlDB, RabbitMQ, Spark, Elasticsearch]
   - group: Cloud & infra
-    items: [AWS, Docker, Kubernetes, Argo Rollouts]
-  - group: Practice
-    items: [Distributed systems, Event-driven architecture, GIS, Observability, Machine learning]
+    items: [AWS, AWS CDK, Terraform, Docker, Kubernetes, Argo CD, Argo Rollouts, Spinnaker]
+  - group: Observability
+    items: [New Relic, Grafana]
+  - group: Geospatial
+    items: [PostGIS, GIS, Remote sensing, Geocoding]
 
 awards:
   - title: Kaggle Master
 
-languages: []
-# languages:
-#   - name: Turkish
-#     level: Native
-#   - name: English
-#     level: Professional
+languages:
+  - name: Turkish
+    level: Native
+  - name: English
+    level: Professional
+  - name: Spanish
+    level: Beginner
+
+# Template:
+#  - title: Mentor
+#    org: Program
+#    detail: Optional one-liner.
+volunteer:
+  - title: Assistant
+    org: VBO Machine Learning and Big Data Bootcamp
+
+interests: [Guitar, Half marathons, Reading]

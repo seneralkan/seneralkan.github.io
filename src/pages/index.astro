@@ -11,23 +11,22 @@ const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
 <Base>
   <section class="intro">
     <h1>Şener Alkan</h1>
-    <p class="role meta">Senior Backend Engineer · Kaggle Master</p>
+    <p class="role">Senior backend engineer · Kaggle Master</p>
     <p class="lede">
-      I design and build scalable, high-throughput distributed systems: event-driven architectures,
-      geospatial services and data-intensive applications. I care most about how they behave in
-      production, so reliability, performance and observability come first.
+      I work on Getir’s Maps team, building geolocation services that handle over 100K requests per
+      minute and the event-driven systems around them. I came to software from geomatics and GIS, so
+      spatial data runs through most of what I build.
     </p>
-    <p class="cta">
-      <a href="/cv/">Read my CV</a>
-      <a href="https://github.com/seneralkan">GitHub</a>
-      <a href="https://www.linkedin.com/in/seneralkan/">LinkedIn</a>
+    <p class="actions">
+      <a class="btn btn-primary" href="/cv/">Read the CV</a>
+      <a class="btn btn-secondary" href="https://github.com/seneralkan">GitHub</a>
     </p>
   </section>
 
   <section class="section">
     <div class="section-head">
       <h2>Selected projects</h2>
-      <a href="/projects/">All projects</a>
+      <a class="quiet" href="/projects/">All projects</a>
     </div>
     <ProjectList projects={projects} />
   </section>
@@ -35,7 +34,7 @@ const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
   <section class="section">
     <div class="section-head">
       <h2>Writing</h2>
-      <a href="/writing/">All posts</a>
+      <a class="quiet" href="/writing/">All posts</a>
     </div>
     <PostList posts={posts} />
   </section>
@@ -43,18 +42,40 @@ const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
 
 <style>
   .intro {
-    margin-top: 3.5rem;
+    margin-top: 6rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
   }
 
   .role {
-    margin: 0.5rem 0 1.25rem;
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+    color: var(--text);
   }
 
-  .cta {
+  .lede {
+    margin-top: 1rem;
+  }
+
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-    font-weight: 500;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .intro {
+      margin-top: 3.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0;
+    }
   }
 </style>

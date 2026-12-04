@@ -4,6 +4,10 @@ summary: Terminal UI that follows one Kubernetes release live, with rollout prog
 stack: [Go, Kubernetes, Argo Rollouts, TUI, GoReleaser]
 year: 2026
 repo: https://github.com/seneralkan/kubemon
+image: https://raw.githubusercontent.com/seneralkan/kubemon/HEAD/docs/demo.gif
+imageAlt: kubemon in a terminal following a canary release of payments/checkout, with the rollout step and weight, pods grouped by canary and stable revision, recent events and logs from the new pod
+imageWidth: 1000
+imageHeight: 1120
 featured: true
 order: 2
 ---

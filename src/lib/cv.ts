@@ -23,6 +23,8 @@ export interface Cv {
   skills: { group: string; items: string[] }[];
   awards: { title: string; detail?: string; url?: string }[];
   languages: { name: string; level: string }[];
+  volunteer: { title: string; org: string; detail?: string }[];
+  interests: string[];
 }
 
 export const cv = load(readFileSync('src/data/cv.yaml', 'utf8')) as Cv;

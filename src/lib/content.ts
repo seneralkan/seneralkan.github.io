@@ -10,8 +10,14 @@ export async function getProjects() {
   return projects.sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year);
 }
 
+/** ISO calendar date, e.g. 2026-12-04. Front-matter dates are parsed as UTC midnight. */
 export function formatDate(date: Date) {
-  return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+  return date.toISOString().slice(0, 10);
+}
+
+/** CV range from "YYYY-MM" strings, e.g. "2021-10 – present". */
+export function formatRange(start: string, end?: string) {
+  return `${start} – ${end ?? 'present'}`;
 }
 
 export function readingTime(body = '') {
